@@ -1,0 +1,86 @@
+//Exerise 3: Calculate the size of the linked list
+//2 ways : 
+//1. use a function to calculate the size
+//2. you can use the global size variable to keep track the size
+
+#include <iostream>
+using namespace std;
+
+struct car
+{
+	int carID; //data
+	string carBrand;
+	string carType;
+	string carColor;
+	int year;
+	car* nextaddress; //pointer
+};
+
+car* createNewNode(int carID, string carBrand, string carColor, string carType, int year)
+{
+	//1. create structure in the heap location
+	car* newnode = new car;
+
+	//2. assigning the data into the node
+	newnode->carID = carID;
+	newnode->carBrand = carBrand;
+	newnode->carColor = carColor;
+	newnode->carType = carType;
+	newnode->year = year;
+	newnode->nextaddress = NULL; //always start with NULL first in newnode
+
+	//3. return back the new created node to the other function
+	return newnode;
+}
+
+void displayLinkedListItem(car* head)
+{
+	car* current = head;
+	while (current != NULL) //is it end of the list?
+	{
+		cout << current->carBrand << " - ";
+		cout << current->year << endl;
+		current = current->nextaddress; //move until the end
+	}
+	cout << "List is ended here!" << endl << endl;
+}
+
+//only this part will be the different.
+car* InsertToFrontOfList(car* head, int carID, string carBrand, string carColor, string carType, int year)
+{
+	//call the create function to create a new node
+	car* newnode = createNewNode(carID, carBrand, carColor, carType, year);
+
+	//add to the list
+	if (head == NULL)
+	{
+		head = newnode;
+	}
+	else //list not empty?
+	{
+		newnode->nextaddress = head;
+		head = newnode;
+	}
+
+	return head;
+}
+
+int sizeOfLinkedList(car * head)
+{
+
+}
+int main()
+{
+	car* head = NULL;
+
+	head = InsertToFrontOfList(head, 1234, "Toyota", "Red", "Vios", 2000);
+	head = InsertToFrontOfList(head, 2255, "Proton", "Blue", "X70", 2020);
+	head = InsertToFrontOfList(head, 7799, "Perordua", "Yellow", "arus", 2022);
+
+	displayLinkedListItem(head);
+	cout << "The size of this linked list = " 
+		<< sizeOfLinkedList(head) << endl;
+	cout << "The size of this linked list = "
+		<< ::size << endl;
+	return 0;
+}
